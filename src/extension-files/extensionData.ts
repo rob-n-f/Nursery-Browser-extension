@@ -1687,7 +1687,6 @@ export const POPUP_HTML = `<!DOCTYPE html>
 
   <button id="download-btn" class="btn btn-primary" disabled>Start Download</button>
   <button id="auto-scroll-btn" class="btn btn-secondary">Toggle Auto-Scroll</button>
-  <button id="options-btn" class="btn btn-secondary">Extension Settings</button>
 
   <div class="footer">
     <span>v1.4.0 • Manifest V3</span>
@@ -1706,7 +1705,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   const savedEl = document.getElementById('saved-count');
   const dlBtn = document.getElementById('download-btn');
   const autoBtn = document.getElementById('auto-scroll-btn');
-  const optBtn = document.getElementById('options-btn');
   const openOptionsLink = document.getElementById('open-options');
 
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -1771,12 +1769,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     });
   });
-
-  if (optBtn) {
-    optBtn.addEventListener('click', () => {
-      chrome.runtime.openOptionsPage();
-    });
-  }
 
   if (openOptionsLink) {
     openOptionsLink.addEventListener('click', (e) => {
@@ -1946,7 +1938,7 @@ export const OPTIONS_HTML = `<!DOCTYPE html>
 
     <div class="tip-box" style="background: #f8fafc; border-color: #cbd5e1; color: #334155; margin-top: 15px;">
       <strong>1920x1080 Master Recovery &amp; Local EXIF Privacy</strong><br>
-      The extension automatically inspects responsive image sets (<code>srcset</code>) to download uncompressed master photos, embeds original capture dates into EXIF metadata locally in memory, and collects zero telemetry.
+      The extension automatically inspects responsive image sets (<code>srcset</code>) to download full-resolution 1920x1080 photos, embeds original capture dates into EXIF metadata locally in memory, and collects zero telemetry.
     </div>
 
     <button id="saveBtn" class="btn">Save Preferences</button>
