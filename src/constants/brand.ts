@@ -12,7 +12,7 @@ export const BRAND = {
   tagline: 'Bulk 1080p photo & video archiver with embedded EXIF datestamps for Famly & Bright Horizons FamilyApp',
   subtitle: 'Bright Horizons FamilyApp & Famly Archiver',
   defaultFolder: 'Nursery_Photos',
-  defaultNamingPattern: '{date}_media_{index}',
+  defaultNamingPattern: '{date}_nursery_{index}',
   geckoAddonId: 'nursery-media-downloader@robinfowler.addon',
   zipFileNames: {
     chromium: 'nursery-media-downloader-chrome-edge-mv3.zip',

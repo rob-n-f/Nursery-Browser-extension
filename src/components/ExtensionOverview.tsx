@@ -517,7 +517,7 @@ export const ExtensionOverview: React.FC<ExtensionOverviewProps> = ({ onSwitchTa
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed mb-4">
               Every JPEG has its capture date injected into the <code className="bg-slate-100 px-1 py-0.5 rounded text-slate-800">DateTimeOriginal</code> EXIF tag and filename, e.g.,{' '}
-              <code className="bg-slate-100 px-1 py-0.5 rounded text-slate-800">2024-05-14_media_001.jpg</code>.
+              <code className="bg-slate-100 px-1 py-0.5 rounded text-slate-800">2024-05-14_nursery_001.jpg</code>.
               Your photos stay sorted chronologically in any gallery.
             </p>
           </div>

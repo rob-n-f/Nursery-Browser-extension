@@ -178,7 +178,7 @@ chrome.runtime.onInstalled.addListener(() => {
     if (!res.downloadFolder) {
       chrome.storage.sync.set({
         downloadFolder: 'Nursery_Photos',
-        namingPattern: '{date}_media_{index}'
+        namingPattern: '{date}_nursery_{index}'
       });
     }
   });
@@ -340,7 +340,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 async function handleBatchDownload(items, tabId) {
   const settings = await chrome.storage.sync.get({
     downloadFolder: 'Nursery_Photos',
-    namingPattern: '{date}_media_{index}',
+    namingPattern: '{date}_nursery_{index}',
     promptSaveAs: false
   });
 
@@ -356,7 +356,7 @@ async function handleBatchDownload(items, tabId) {
     const mediaTypeToken = isVideo ? 'video' : 'photo';
 
     // Sanitize filename tokens
-    let baseName = (settings.namingPattern || '{date}_media_{index}')
+    let baseName = (settings.namingPattern || '{date}_nursery_{index}')
       .replace('{date}', item.date || 'undated')
       .replace('{index}', indexStr)
       .replace('{type}', mediaTypeToken)
@@ -1960,7 +1960,7 @@ export const OPTIONS_HTML = `<!DOCTYPE html>
 
     <div class="form-group">
       <label for="namingPattern">File Naming Pattern</label>
-      <input type="text" id="namingPattern" value="{date}_media_{index}">
+      <input type="text" id="namingPattern" value="{date}_nursery_{index}">
       <div class="hint">Supported tokens: <code>{date}</code> (YYYY-MM-DD), <code>{index}</code> (001, 002), <code>{type}</code> (photo, video)</div>
     </div>
 
@@ -1999,18 +1999,18 @@ document.addEventListener('DOMContentLoaded', () => {
   // Load saved settings
   chrome.storage.sync.get({
     downloadFolder: 'Nursery_Photos',
-    namingPattern: '{date}_media_{index}',
+    namingPattern: '{date}_nursery_{index}',
     promptSaveAs: false
   }, (items) => {
     folderInput.value = items.downloadFolder || 'Nursery_Photos';
-    patternInput.value = items.namingPattern || '{date}_media_{index}';
+    patternInput.value = items.namingPattern || '{date}_nursery_{index}';
     promptSaveAs.checked = Boolean(items.promptSaveAs);
   });
 
   saveBtn.addEventListener('click', () => {
     chrome.storage.sync.set({
       downloadFolder: folderInput.value.trim() || 'Nursery_Photos',
-      namingPattern: patternInput.value.trim() || '{date}_media_{index}',
+      namingPattern: patternInput.value.trim() || '{date}_nursery_{index}',
       promptSaveAs: promptSaveAs.checked
     }, () => {
       savedToast.style.display = 'inline';
