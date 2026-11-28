@@ -1657,6 +1657,11 @@ export const POPUP_HTML = `<!DOCTYPE html>
       color: #64748b;
       margin-top: 10px;
     }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
     .footer a { color: #0284c7; text-decoration: none; font-weight: 600; }
     .footer a:hover { text-decoration: underline; }
   </style>
@@ -1690,7 +1695,11 @@ export const POPUP_HTML = `<!DOCTYPE html>
 
   <div class="footer">
     <span>v1.4.0 • Manifest V3</span>
-    <a href="#" id="open-options">Folder &amp; Options</a>
+    <span class="footer-links">
+      <a href="https://rob-n-f.github.io/Nursery-Browser-extension/site/how-to-use.html" target="_blank" rel="noopener noreferrer">How to Use</a>
+      <span>•</span>
+      <a href="#" id="open-options">Folder &amp; Options</a>
+    </span>
   </div>
 
   <script src="popup.js"></script>
@@ -1896,6 +1905,25 @@ export const OPTIONS_HTML = `<!DOCTYPE html>
       font-weight: 600;
       margin-left: 12px;
     }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .footer-links a {
+      color: #0284c7;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
@@ -1943,6 +1971,16 @@ export const OPTIONS_HTML = `<!DOCTYPE html>
 
     <button id="saveBtn" class="btn">Save Preferences</button>
     <span id="savedToast" class="saved-toast">Saved successfully!</span>
+
+    <div class="footer-links">
+      <a href="https://rob-n-f.github.io/Nursery-Browser-extension/site/how-to-use.html" target="_blank" rel="noopener noreferrer">How to Use</a>
+      <span>•</span>
+      <a href="https://github.com/rob-n-f/Nursery-Browser-extension" target="_blank" rel="noopener noreferrer">GitHub &amp; README</a>
+      <span>•</span>
+      <a href="https://rob-n-f.github.io/Nursery-Browser-extension/site/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      <span>•</span>
+      <a href="https://github.com/rob-n-f/Nursery-Browser-extension/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a>
+    </div>
   </div>
 
   <script src="options.js"></script>
