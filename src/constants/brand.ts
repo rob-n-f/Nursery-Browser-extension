@@ -5,7 +5,7 @@
 
 export const BRAND = {
   name: 'Nursery Media Downloader',
-  shortName: 'Nursery Downloader',
+  shortName: 'Nursery DL',
   slug: 'nursery-media-downloader',
   version: '1.4.0',
   manifestVersion: 3,
@@ -57,7 +57,7 @@ export const PRIVACY_POLICY_MD = `# Privacy Policy — ${BRAND.name} (v${BRAND.v
 * **\`downloads\`**: Required exclusively to save discovered high-resolution photos and videos into your local \`Downloads/${BRAND.defaultFolder}/\` subfolder.
 * **\`storage\`**: Required exclusively to persist your local preferences (subfolder name, filename pattern, save dialog toggle) via \`chrome.storage.sync\` and your locally saved URL deduplication list via \`chrome.storage.local\`.
 * **\`activeTab\`**: Required to communicate between the toolbar popup and the active nursery portal tab when you click the extension icon.
-* **\`host_permissions\`**: Strictly scoped to Bright Horizons (\`*.brighthorizons.co.uk\`, \`*.brighthorizons.com\`), Famly (\`*.famly.co\`, \`*.famly.com\`, \`*.famly.dk\`, \`*.famly.net\`), and their media CDNs (\`*.cloudfront.net\`, \`*.amazonaws.com\`) to discover feed media and read image headers for EXIF datestamping.
+* **\`host_permissions\`**: Strictly scoped to Bright Horizons (\`*.brighthorizons.co.uk\`, \`*.brighthorizons.com\`) and Famly (\`*.famly.co\`, \`*.famly.com\`, \`*.famly.dk\`, \`*.famly.net\`) to discover feed media and read image headers for EXIF datestamping.
 
 ## 4. Third-Party Sharing & Analytics
 
@@ -85,7 +85,7 @@ Use the pre-written disclosures below when submitting **${BRAND.name}** to the *
 | **\`downloads\`** | Saves high-resolution nursery photos and videos directly into the user's local \`Downloads/${BRAND.defaultFolder}\` folder using \`chrome.downloads.download\`. |
 | **\`storage\`** | Stores user preferences (destination subfolder name, filename pattern, and Save-As prompt preference) in \`chrome.storage.sync\` and tracks previously downloaded media URLs in \`chrome.storage.local\`. |
 | **\`activeTab\`** | Allows the extension action popup to query media queue counts and trigger batch downloads or feed auto-scrolling on the currently active nursery tab. |
-| **\`host_permissions\`** | Scoped strictly to Famly (\`*.famly.co\`, \`*.famly.com\`, \`*.famly.dk\`, \`*.famly.net\`), Bright Horizons (\`*.brighthorizons.co.uk\`, \`*.brighthorizons.com\`), and their media delivery CDNs (\`*.cloudfront.net\`, \`*.amazonaws.com\`) to detect feed media and inject original capture dates into JPEG EXIF headers prior to saving. |
+| **\`host_permissions\`** | Scoped strictly to Famly (\`*.famly.co\`, \`*.famly.com\`, \`*.famly.dk\`, \`*.famly.net\`) and Bright Horizons (\`*.brighthorizons.co.uk\`, \`*.brighthorizons.com\`) to detect feed media and inject original capture dates into JPEG EXIF headers prior to saving. |
 
 ## Mozilla Firefox AMO Compliance Notes
 * **Gecko Add-on ID:** \`${BRAND.geckoAddonId}\`

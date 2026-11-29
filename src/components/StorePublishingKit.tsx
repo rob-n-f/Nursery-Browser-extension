@@ -45,7 +45,7 @@ const PERMISSION_JUSTIFICATIONS = [
     permission: 'host_permissions',
     scope: 'Nursery Feeds & CDNs',
     justification:
-      'Strictly scoped to Bright Horizons (*.brighthorizons.co.uk, *.brighthorizons.com), Famly (*.famly.co, *.famly.com, *.famly.dk, *.famly.net), and their media CDNs (*.cloudfront.net, *.amazonaws.com) to discover feed media and inject capture dates into JPEG EXIF headers.',
+      'Strictly scoped to Bright Horizons (*.brighthorizons.co.uk, *.brighthorizons.com) and Famly (*.famly.co, *.famly.com, *.famly.dk, *.famly.net) to discover feed media and inject capture dates into JPEG EXIF headers.',
   },
 ];
 
@@ -240,7 +240,7 @@ export const StorePublishingKit: React.FC = () => {
               <span>CDN EXIF Header Access</span>
             </div>
             <p className="text-slate-600 leading-relaxed">
-              Explicit host permissions for nursery portals and CloudFront/S3 media CDNs ensure JPEG EXIF <code className="bg-slate-200 px-1 py-0.5 rounded font-mono">DateTimeOriginal</code> injection succeeds.
+              Explicit host permissions strictly for nursery portal domains ensure JPEG EXIF <code className="bg-slate-200 px-1 py-0.5 rounded font-mono">DateTimeOriginal</code> injection succeeds.
             </p>
           </div>
 

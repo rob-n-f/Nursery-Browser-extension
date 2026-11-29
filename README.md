@@ -16,7 +16,7 @@ This repository contains both:
 
 ## Publish-Readiness Highlights (v1.4.0)
 
-* **Minimal Scoped Permissions:** Requests only `downloads`, `storage`, and `activeTab` (no broad `tabs` permission) plus explicit host permissions for Famly, Bright Horizons, and their CloudFront/S3 media CDNs.
+* **Minimal Scoped Permissions:** Requests only `downloads`, `storage`, and `activeTab` (no broad `tabs` permission) plus explicit host permissions strictly for Famly and Bright Horizons domains.
 * **Direct Video Streaming:** `.mp4` and `.mov` videos stream directly through `chrome.downloads.download` while JPEG photos undergo in-memory `APP1` EXIF `DateTimeOriginal` header injection.
 * **Mozilla Firefox AMO Ready:** Configured with `browser_specific_settings.gecko.id` (`nursery-media-downloader@robinfowler.addon`), `data_collection_permissions: { required: ["none"] }`, and 100% `document.createElement`-based DOM construction (zero `innerHTML` usage).
 * **Unified Visual Brand & Store Kit:** High-DPI vector brand emblem (`16×16`, `32×32`, `48×48`, `128×128`, `512×512`), `440×280` Promotional Tile, `1280×800` Annotated Store Screenshot, and [PRIVACY_POLICY.md](./PRIVACY_POLICY.md).

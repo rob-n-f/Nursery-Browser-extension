@@ -21,7 +21,7 @@
 * **`downloads`**: Required exclusively to save discovered high-resolution photos and videos into your local `Downloads/Nursery_Photos/` subfolder.
 * **`storage`**: Required exclusively to persist your local preferences (subfolder name, filename pattern, save dialog toggle) via `chrome.storage.sync` and your locally saved URL deduplication list via `chrome.storage.local`.
 * **`activeTab`**: Required to communicate between the toolbar popup and the active nursery portal tab when you click the extension icon.
-* **`host_permissions`**: Strictly scoped to Bright Horizons (`*.brighthorizons.co.uk`, `*.brighthorizons.com`), Famly (`*.famly.co`, `*.famly.com`, `*.famly.dk`, `*.famly.net`), and their media CDNs (`*.cloudfront.net`, `*.amazonaws.com`) to discover feed media and read image headers for EXIF datestamping.
+* **`host_permissions`**: Strictly scoped to Bright Horizons (`*.brighthorizons.co.uk`, `*.brighthorizons.com`) and Famly (`*.famly.co`, `*.famly.com`, `*.famly.dk`, `*.famly.net`) to discover feed media and read image headers for EXIF datestamping.
 
 ## 4. Third-Party Sharing & Analytics
 

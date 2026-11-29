@@ -15,9 +15,10 @@ export interface ExtensionFile {
 export const MANIFEST_JSON = `{
   "manifest_version": 3,
   "name": "Nursery Media Downloader",
-  "short_name": "Nursery Downloader",
+  "short_name": "Nursery DL",
   "version": "1.4.0",
   "description": "Bulk download 1920x1080 photos and videos with embedded EXIF capture dates from Bright Horizons FamilyApp and Famly.",
+  "homepage_url": "https://rob-n-f.github.io/Nursery-Browser-extension/site/",
   "permissions": [
     "downloads",
     "storage",
@@ -29,9 +30,7 @@ export const MANIFEST_JSON = `{
     "*://*.famly.co/*",
     "*://*.famly.com/*",
     "*://*.famly.dk/*",
-    "*://*.famly.net/*",
-    "*://*.cloudfront.net/*",
-    "*://*.amazonaws.com/*"
+    "*://*.famly.net/*"
   ],
   "action": {
     "default_title": "Nursery Media Downloader",
@@ -89,9 +88,10 @@ export const MANIFEST_JSON = `{
 export const FIREFOX_MANIFEST_JSON = `{
   "manifest_version": 3,
   "name": "Nursery Media Downloader",
-  "short_name": "Nursery Downloader",
+  "short_name": "Nursery DL",
   "version": "1.4.0",
   "description": "Bulk download 1920x1080 photos and videos with embedded EXIF capture dates from Bright Horizons FamilyApp and Famly.",
+  "homepage_url": "https://rob-n-f.github.io/Nursery-Browser-extension/site/",
   "permissions": [
     "downloads",
     "storage",
@@ -103,9 +103,7 @@ export const FIREFOX_MANIFEST_JSON = `{
     "*://*.famly.co/*",
     "*://*.famly.com/*",
     "*://*.famly.dk/*",
-    "*://*.famly.net/*",
-    "*://*.cloudfront.net/*",
-    "*://*.amazonaws.com/*"
+    "*://*.famly.net/*"
   ],
   "action": {
     "default_title": "Nursery Media Downloader",
@@ -1898,12 +1896,23 @@ export const OPTIONS_HTML = `<!DOCTYPE html>
       transition: background 0.15s;
     }
     .btn:hover { background: #15803d; }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
     .saved-toast {
       display: none;
       color: #16a34a;
       font-size: 13px;
       font-weight: 600;
-      margin-left: 12px;
     }
     .footer-links {
       display: flex;
@@ -1969,8 +1978,11 @@ export const OPTIONS_HTML = `<!DOCTYPE html>
       The extension automatically inspects responsive image sets (<code>srcset</code>) to download full-resolution 1920x1080 photos, embeds original capture dates into EXIF metadata locally in memory, and collects zero telemetry.
     </div>
 
-    <button id="saveBtn" class="btn">Save Preferences</button>
-    <span id="savedToast" class="saved-toast">Saved successfully!</span>
+    <div class="actions-row">
+      <button id="saveBtn" class="btn" type="button">Save Preferences</button>
+      <button id="clearHistoryBtn" class="btn btn-secondary" type="button">Clear Download History</button>
+      <span id="savedToast" class="saved-toast">Saved successfully!</span>
+    </div>
 
     <div class="footer-links">
       <a href="https://rob-n-f.github.io/Nursery-Browser-extension/site/how-to-use.html" target="_blank" rel="noopener noreferrer">How to Use</a>
@@ -1994,7 +2006,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const promptSaveAs = document.getElementById('promptSaveAs');
   const patternInput = document.getElementById('namingPattern');
   const saveBtn = document.getElementById('saveBtn');
+  const clearHistoryBtn = document.getElementById('clearHistoryBtn');
   const savedToast = document.getElementById('savedToast');
+  let toastTimer = null;
+
+  function showToast(msg) {
+    savedToast.textContent = msg;
+    savedToast.style.display = 'inline';
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      savedToast.style.display = 'none';
+    }, 2000);
+  }
 
   // Load saved settings
   chrome.storage.sync.get({
@@ -2013,12 +2036,17 @@ document.addEventListener('DOMContentLoaded', () => {
       namingPattern: patternInput.value.trim() || '{date}_nursery_{index}',
       promptSaveAs: promptSaveAs.checked
     }, () => {
-      savedToast.style.display = 'inline';
-      setTimeout(() => {
-        savedToast.style.display = 'none';
-      }, 2000);
+      showToast('Saved successfully!');
     });
   });
+
+  if (clearHistoryBtn) {
+    clearHistoryBtn.addEventListener('click', () => {
+      chrome.storage.local.remove('downloadedHistory', () => {
+        showToast('Download history cleared!');
+      });
+    });
+  }
 });
 `;
 
